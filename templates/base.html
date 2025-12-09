@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divya Designer | AI Flyer Creator</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: {
+                            DEFAULT: "#FF9933",
+                            light: "#FFB366",
+                            dark: "#CC7A29",
+                        },
+                        gold: {
+                            DEFAULT: "#FFD700",
+                            light: "#FFE44D",
+                            dim: "#B39700",
+                        },
+                        indigo: {
+                            DEFAULT: "#4B0082",
+                            deep: "#2A004A",
+                            light: "#6A0DAD",
+                        },
+                        parchment: "#FDF5E6",
+                        void: "#0F0F1A",
+                    },
+                    fontFamily: {
+                        heading: ["Cinzel", "serif"],
+                        body: ["Lato", "sans-serif"],
+                        script: ["Playfair Display", "serif"],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Generic Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-parchment text-gray-900 font-body antialiased flex flex-col min-h-screen overflow-hidden">
+
+    <!-- Navbar (Vimana) -->
+    <header
+        class="h-16 bg-void text-gold border-b-4 border-gold flex items-center justify-between px-6 sticky top-0 z-50 shadow-2xl">
+        <div class="flex items-center gap-3">
+            <div
+                class="w-10 h-10 bg-gradient-to-br from-saffron to-red-600 rounded-full flex items-center justify-center border-2 border-gold shadow-[0_0_10px_#FFD700]">
+                <i class="fa-solid fa-bolt text-white"></i>
+            </div>
+            <h1
+                class="text-2xl font-heading tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-gold to-saffron-light">
+                DIVYA DESIGNER
+            </h1>
+        </div>
+
+        <nav class="flex items-center gap-6">
+            <a href="/" class="text-gold/80 hover:text-gold hover:drop-shadow-[0_0_5px_#FFD700] transition-all">The
+                Kingdom</a>
+            <a href="/editor"
+                class="text-gold/80 hover:text-gold hover:drop-shadow-[0_0_5px_#FFD700] transition-all">The Forge</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex overflow-hidden">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

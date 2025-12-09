@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex h-full w-full bg-parchment overflow-hidden">
+
+    <!-- LEFT SIDEBAR: Tools -->
+    <aside class="w-20 bg-void border-r border-gold flex flex-col items-center py-6 gap-6 z-20 shadow-xl">
+        <a href="/" class="p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer mb-4">
+            <i class="fa-solid fa-arrow-left text-gold"></i>
+        </a>
+
+        <button class="tool-btn text-gold bg-white/10 shadow-[0_0_10px_rgba(255,215,0,0.3)]" data-tool="text">
+            <i class="fa-solid fa-font fa-lg"></i>
+            <span class="tooltip">Mantra</span>
+        </button>
+
+        <button class="tool-btn text-gray-400 hover:text-gray-200" data-tool="image">
+            <i class="fa-solid fa-image fa-lg"></i>
+            <span class="tooltip">Chitra</span>
+        </button>
+
+        <button class="tool-btn text-gray-400 hover:text-gray-200" data-tool="shape">
+            <i class="fa-solid fa-shapes fa-lg"></i>
+            <span class="tooltip">Yantra</span>
+        </button>
+
+        <div class="flex-1"></div>
+
+        <button class="tool-btn text-saffron hover:text-saffron-light animate-pulse" data-tool="ai" id="ai-btn">
+            <i class="fa-solid fa-wand-magic-sparkles fa-lg"></i>
+            <span class="tooltip">Divya</span>
+        </button>
+    </aside>
+
+    <!-- PROPERTIES PANEL (Hidden by default) -->
+    <div id="prop-panel"
+        class="bg-white border-r border-gold/20 overflow-hidden flex flex-col shadow-inner transition-all duration-300 w-0 opacity-0">
+        <div class="w-[300px] p-6 flex flex-col h-full gap-4">
+            <h3 class="font-heading text-xl text-indigo-deep border-b pb-2 border-gold/30">The Astra Interface</h3>
+            <p class="text-sm text-gray-500 italic">"Command the design. E.g., 'Make it darker', 'Add gold borders'."
+            </p>
+
+            <div class="flex-1 overflow-y-auto bg-gray-50 rounded p-2 text-sm text-gray-600 space-y-2 mb-4"
+                id="chat-history" style="max-height: 300px;">
+                <div class="bg-indigo-50 p-2 rounded-r-lg rounded-bl-lg max-w-[90%]">
+                    Namaste! I am your Sarathi. How shall we shape this creation?
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <input id="ai-prompt" type="text"
+                    class="flex-1 border border-gray-300 rounded-lg px-3 focus:ring-2 focus:ring-gold outline-none font-body text-sm"
+                    placeholder="Type your command...">
+                <button id="invoke-btn"
+                    class="bg-saffron text-white p-2 rounded-lg hover:bg-saffron-dark transition-colors">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CANVAS -->
+    <main class="flex-1 relative bg-gray-100/50 flex items-center justify-center p-8 overflow-auto">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none"
+            style="background-image: radial-gradient(#4B0082 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+        <!-- Canvas Paper -->
+        <div id="canvas-paper"
+            class="bg-white w-[500px] h-[700px] shadow-2xl border border-gray-200 relative overflow-hidden group transition-all duration-500 transform scale-95 opacity-0">
+            <!-- Mock Content -->
+            <div class="absolute top-10 left-0 w-full text-center z-20">
+                <h1 class="font-heading text-5xl text-saffron drop-shadow-md">DIWALI</h1>
+                <p class="font-script text-2xl text-gold-dim mt-2 z-20 relative">Event Details</p>
+            </div>
+
+            <div
+                class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-indigo-900 to-transparent opacity-80 z-10">
+            </div>
+
+            <div class="absolute bottom-10 w-full text-center text-white z-20">
+                <p class="text-sm tracking-widest uppercase">Date & Venue</p>
+            </div>
+
+            <!-- Dynamic AI Content will be injected here -->
+            <div id="ai-layer" class="absolute inset-0 z-0 bg-parchment"></div>
+        </div>
+
+        <!-- Floating Actions -->
+        <div class="absolute top-6 right-6 flex gap-2">
+            <button class="btn-divine bg-white/90 text-indigo-deep border-indigo-deep/20 hover:text-white"
+                style="background: white; color: #4B0082;">
+                <i class="fa-solid fa-file-arrow-down mr-2"></i> Inscribe
+            </button>
+        </div>
+    </main>
+
+</div>
+
+<style>
+    .tool-btn {
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        transition: all 0.3s;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        width: 100%;
+    }
+
+    .tool-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .tooltip {
+        position: absolute;
+        bottom: -1.5rem;
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: bold;
+        background: #0F0F1A;
+        padding: 0.1rem 0.5rem;
+        border-radius: 0.25rem;
+        border: 1px solid #FFD700;
+        opacity: 0;
+        transition: opacity 0.3s;
+        z-index: 50;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    .tool-btn:hover .tooltip {
+        opacity: 1;
+    }
+
+    .tool-btn.active {
+        color: #FFD700;
+        background-color: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/design_engine.js') }}"></script>
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+{% endblock %}

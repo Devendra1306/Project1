@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="w-full p-8 overflow-y-auto">
+    <div class="max-w-7xl mx-auto space-y-8">
+
+        <!-- Hero -->
+        <section class="flex items-center justify-between border-b-2 border-gold/30 pb-6">
+            <div>
+                <h2 class="text-4xl text-indigo-deep mb-2 font-heading">The Royal Chronicles</h2>
+                <p class="text-gray-600 font-body text-lg">Manage your divine creations and inscriptions.</p>
+            </div>
+            <a href="/wizard" class="btn-divine flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Invoke New Creation
+            </a>
+        </section>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-fade-in">
+            <!-- Project Cards (Mock) -->
+            {% for i in range(1, 5) %}
+            <div
+                class="group relative bg-white border border-gold/20 rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-saffron/20 transition-all duration-500 cursor-pointer">
+                <div
+                    class="h-48 bg-gradient-to-br from-indigo-50 to-saffron-light/10 flex items-center justify-center p-4">
+                    <i
+                        class="fa-solid fa-scroll text-6xl text-gold-dim group-hover:text-saffron transition-colors duration-500"></i>
+                </div>
+                <div class="p-4 bg-white border-t border-gold/10 relative z-10">
+                    <h3
+                        class="font-heading font-bold text-lg text-indigo-deep group-hover:text-saffron-dark transition-colors">
+                        Chronicle of Dharma #{{ i }}
+                    </h3>
+                    <p class="text-xs text-gray-400 mt-1 uppercase tracking-wider">
+                        Last Refined: 2 Hours Ago
+                    </p>
+                </div>
+                <!-- Border Effect -->
+                <div
+                    class="absolute inset-0 border-2 border-transparent group-hover:border-gold transition-colors duration-500 rounded-xl pointer-events-none">
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

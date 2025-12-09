@@ -1,0 +1,74 @@
+/* Custom keyframes */
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px #FFD700, 0 0 10px #FFD700;
+    }
+
+    100% {
+        box-shadow: 0 0 20px #FFD700, 0 0 30px #FF9933;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-150%);
+    }
+
+    100% {
+        transform: translateX(150%);
+    }
+}
+
+.animate-shimmer {
+    animation: shimmer 2s infinite;
+}
+
+.btn-divine {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to right, #FF9933, #CC7A29);
+    color: white;
+    border: 2px solid #FFD700;
+    box-shadow: 0 0 15px rgba(255, 153, 51, 0.5);
+    transition: all 0.3s;
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: bold;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1.5rem;
+}
+
+.btn-divine:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+}
+
+.btn-divine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: translateX(-100%);
+}
+
+.btn-divine:hover::after {
+    animation: shimmer 1.5s infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 153, 51, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #FFD700;
+    border-radius: 9999px;
+}
